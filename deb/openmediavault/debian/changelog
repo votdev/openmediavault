@@ -11,6 +11,8 @@ openmediavault (8.9.7-1) stable; urgency=medium
   * Add the option `onlyonerror` to cron and rsync jobs to send the
     email only if the job failed. Rsync jobs now report an already
     running job, which results in an email if `sendemail` is set.
+  * Add the first REST API endpoints under `/api` for session login and
+    logout and reading users.
 
  -- Volker Theile <volker.theile@openmediavault.org>  Sat, 26 Dec 2026 19:48:43 +0100
 

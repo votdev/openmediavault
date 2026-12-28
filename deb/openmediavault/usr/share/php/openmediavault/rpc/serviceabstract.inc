@@ -57,9 +57,10 @@ abstract class ServiceAbstract
      *   is used. Defaults to NULL.
      * @param options An array of options. The following options are
      *   available:
-     *   \em allowlist The names of the entrypoints (`rpc`, `download`)
-     *   the method may be called through. If not set, only the `rpc`
-     *   entrypoint is allowed, regardless of the user's role.
+     *   \em allowlist The names of the entrypoints (`rpc`, `rest`,
+     *   `download`) the method may be called through. If not set, only the
+     *   `rpc` and `rest` entrypoints are allowed, regardless of the user's
+     *   role.
      * @return TRUE on success, otherwise an error is thrown.
      */
     final protected function registerMethod(
@@ -140,7 +141,7 @@ abstract class ServiceAbstract
         if (array_key_exists("allowlist", $options)) {
             return in_array($context['entrypoint'], $options['allowlist'], true);
         }
-        return "rpc" === $context['entrypoint'];
+        return in_array($context['entrypoint'], ["rpc", "rest"], true);
     }
 
     /**

@@ -37,6 +37,24 @@ server {
     location / {
         try_files $uri $uri/ =404;
     }
+    location = /api {
+        fastcgi_pass unix:/run/php/php8.4-fpm-openmediavault-webgui.sock;
+        fastcgi_read_timeout {{ fastcgi_read_timeout }};
+        include fastcgi.conf;
+        fastcgi_param SCRIPT_FILENAME $document_root/api/index.php;
+{%- if config.enablessl | to_bool and config.forcesslonly | to_bool %}
+        fastcgi_param PHP_ADMIN_VALUE session.cookie_secure=On;
+{%- endif %}
+    }
+    location ^~ /api/ {
+        fastcgi_pass unix:/run/php/php8.4-fpm-openmediavault-webgui.sock;
+        fastcgi_read_timeout {{ fastcgi_read_timeout }};
+        include fastcgi.conf;
+        fastcgi_param SCRIPT_FILENAME $document_root/api/index.php;
+{%- if config.enablessl | to_bool and config.forcesslonly | to_bool %}
+        fastcgi_param PHP_ADMIN_VALUE session.cookie_secure=On;
+{%- endif %}
+    }
     location ~* /index.html|\.json$ {
         add_header Cache-Control "no-cache, must-revalidate";
         add_header Pragma "no-cache";

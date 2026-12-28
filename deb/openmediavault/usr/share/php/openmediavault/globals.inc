@@ -124,6 +124,7 @@ define("OMV_S_IALLUGO", 0007777); // All permission and special bits.
 \OMV\Environment::set("OMV_ENGINED_SO_RCVTIMEO", 180);
 \OMV\Environment::set("OMV_ENGINED_SO_CONNECT_MAX_ATTEMPT", 5);
 \OMV\Environment::set("OMV_ENGINED_DIRTY_MODULES_FILE", "/var/lib/openmediavault/dirtymodules.json");
+\OMV\Environment::set("OMV_REST_DIR", "/usr/share/openmediavault/rest");
 \OMV\Environment::set("OMV_USERMGMT_ENUMERATE_USER_ROOT", true);
 \OMV\Environment::set("OMV_PLUGIN_ENUMERATE_GET_REPOSITORY", true);
 \OMV\Environment::set("OMV_MKFS_OPTIONS_EXT3", "-b 4096 -m 0");

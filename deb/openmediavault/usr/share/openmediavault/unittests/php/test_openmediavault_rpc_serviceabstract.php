@@ -81,9 +81,15 @@ class test_openmediavault_rpc_serviceabstract extends \PHPUnit\Framework\TestCas
             OMV_ROLE_USER,
             ["entrypoint" => "rpc"]
         );
+        $userRest = \OMV\Rpc\Rpc::createContext(
+            "user",
+            OMV_ROLE_USER,
+            ["entrypoint" => "rest"]
+        );
         $this->assertFalse($service->isMethodAllowed("plain", $admin));
         $this->assertFalse($service->isMethodAllowed("plain", $user));
         $this->assertTrue($service->isMethodAllowed("plain", $userRpc));
+        $this->assertTrue($service->isMethodAllowed("plain", $userRest));
     }
 
     public function test_allowlist()
@@ -100,11 +106,17 @@ class test_openmediavault_rpc_serviceabstract extends \PHPUnit\Framework\TestCas
             OMV_ROLE_ADMINISTRATOR,
             ["entrypoint" => "rpc"]
         );
+        $adminRest = \OMV\Rpc\Rpc::createContext(
+            "admin",
+            OMV_ROLE_ADMINISTRATOR,
+            ["entrypoint" => "rest"]
+        );
         $this->assertTrue($service->isMethodAllowed(
             "download",
             $adminDownload
         ));
         $this->assertFalse($service->isMethodAllowed("download", $adminRpc));
+        $this->assertFalse($service->isMethodAllowed("download", $adminRest));
     }
 
     /**
